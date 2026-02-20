@@ -1,2 +1,5 @@
-# wildlife-decision-support-dissertation
-Computer vision decision-support system for identifying potentially injured or displaced wildlife.
+## Local Development
+
+### Run with Docker
+```bash
+docker compose up --build

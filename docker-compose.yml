@@ -1,19 +1,41 @@
 services:
+  db:
+    image: mysql:8.0
+    container_name: wildkind-db
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+
   api:
     build: .
     ports:
       - "8000:8000"
-
     volumes:
       - .:/app
-
     restart: unless-stopped
-
     env_file:
       - .env
-
     environment:
-      - APP_ENV=${APP_ENV}
-      - APP_HOST=${APP_HOST}
-      - APP_PORT=${APP_PORT}
-      - LOG_LEVEL=${LOG_LEVEL}
+      APP_ENV: ${APP_ENV}
+      APP_HOST: ${APP_HOST}
+      APP_PORT: ${APP_PORT}
+      LOG_LEVEL: ${LOG_LEVEL}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:

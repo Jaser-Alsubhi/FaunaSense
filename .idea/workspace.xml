@@ -4,13 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="875362b3-62c2-4f37-aded-08f3d7c02ef5" name="Changes" comment="">
+    <list default="true" id="875362b3-62c2-4f37-aded-08f3d7c02ef5" name="Changes" comment="feat(infra): containerised FastAPI + MySQL setup with Azure deployment&#10;&#10;- Added Dockerfile and docker-compose for API + MySQL services&#10;- Configured SQLAlchemy engine using environment-based DATABASE_URL&#10;- Implemented persistent MySQL volume and healthcheck&#10;- Added environment separation (.env for docker, .env.local for local dev)&#10;- Verified database models and table creation&#10;- Connected API container to MySQL via internal docker network&#10;- Deployed containerised API to Azure Web App&#10;- Added health endpoint validation and startup retry logic">
       <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -99,11 +95,24 @@
       <workItem from="1771810453047" duration="471000" />
       <workItem from="1771811495893" duration="2204000" />
       <workItem from="1771860073965" duration="80000" />
-      <workItem from="1771861907280" duration="4580000" />
+      <workItem from="1771861907280" duration="5150000" />
     </task>
+    <task id="LOCAL-00001" summary="feat(infra): containerised FastAPI + MySQL setup with Azure deployment&#10;&#10;- Added Dockerfile and docker-compose for API + MySQL services&#10;- Configured SQLAlchemy engine using environment-based DATABASE_URL&#10;- Implemented persistent MySQL volume and healthcheck&#10;- Added environment separation (.env for docker, .env.local for local dev)&#10;- Verified database models and table creation&#10;- Connected API container to MySQL via internal docker network&#10;- Deployed containerised API to Azure Web App&#10;- Added health endpoint validation and startup retry logic">
+      <option name="closed" value="true" />
+      <created>1771893368202</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1771893368202</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="feat(infra): containerised FastAPI + MySQL setup with Azure deployment&#10;&#10;- Added Dockerfile and docker-compose for API + MySQL services&#10;- Configured SQLAlchemy engine using environment-based DATABASE_URL&#10;- Implemented persistent MySQL volume and healthcheck&#10;- Added environment separation (.env for docker, .env.local for local dev)&#10;- Verified database models and table creation&#10;- Connected API container to MySQL via internal docker network&#10;- Deployed containerised API to Azure Web App&#10;- Added health endpoint validation and startup retry logic" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(infra): containerised FastAPI + MySQL setup with Azure deployment&#10;&#10;- Added Dockerfile and docker-compose for API + MySQL services&#10;- Configured SQLAlchemy engine using environment-based DATABASE_URL&#10;- Implemented persistent MySQL volume and healthcheck&#10;- Added environment separation (.env for docker, .env.local for local dev)&#10;- Verified database models and table creation&#10;- Connected API container to MySQL via internal docker network&#10;- Deployed containerised API to Azure Web App&#10;- Added health endpoint validation and startup retry logic" />
   </component>
 </project>

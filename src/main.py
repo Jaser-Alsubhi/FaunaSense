@@ -8,9 +8,9 @@ from sentry_sdk.integrations.fastapi import FastApiIntegration
 from sentry_sdk.integrations.starlette import StarletteIntegration
 from sqlalchemy.exc import OperationalError
 
-from .database import engine
-from .models import Base
-from .routes import reports
+from src.database import engine
+from src.models import Base
+from src.api.routes import reports
 
 
 app_env = os.getenv("APP_ENV", "development").strip().lower()

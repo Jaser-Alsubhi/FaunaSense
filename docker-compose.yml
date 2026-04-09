@@ -21,8 +21,9 @@ services:
 
   api:
     build: .
-    expose:
-      - "8000"
+    container_name: wildkind-api
+    ports:
+      - "8000:8000"
     volumes:
       - .:/app
     restart: unless-stopped
@@ -30,9 +31,11 @@ services:
       - .env
     environment:
       APP_ENV: ${APP_ENV}
-      APP_HOST: ${APP_HOST}
-      APP_PORT: ${APP_PORT}
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8000
       LOG_LEVEL: ${LOG_LEVEL}
+      SENTRY_DSN: ${SENTRY_DSN}
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT}
     depends_on:
       db:
         condition: service_healthy
@@ -48,5 +51,28 @@ services:
     depends_on:
       - api
 
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: wildkind-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    restart: unless-stopped
+    depends_on:
+      - api
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: wildkind-grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+
 volumes:
   mysql_data:
+  grafana_data:

@@ -3,17 +3,19 @@ import time
 
 import sentry_sdk
 from fastapi import FastAPI
-from sqlalchemy.exc import OperationalError
+from prometheus_fastapi_instrumentator import Instrumentator
 from sentry_sdk.integrations.fastapi import FastApiIntegration
 from sentry_sdk.integrations.starlette import StarletteIntegration
+from sqlalchemy.exc import OperationalError
 
-from .routes import reports
 from .database import engine
 from .models import Base
+from .routes import reports
 
 
-sentry_dsn = os.getenv("SENTRY_DSN")
-sentry_environment = os.getenv("SENTRY_ENVIRONMENT", "development")
+app_env = os.getenv("APP_ENV", "development").strip().lower()
+sentry_dsn = os.getenv("SENTRY_DSN", "").strip()
+sentry_environment = os.getenv("SENTRY_ENVIRONMENT", app_env).strip().lower()
 
 if sentry_dsn:
     sentry_sdk.init(
@@ -29,12 +31,14 @@ if sentry_dsn:
 
 app = FastAPI(title="Wildlife Decision Support api")
 
+Instrumentator().instrument(app).expose(app, endpoint="/metrics")
+
 
 @app.on_event("startup")
 def on_startup():
     last_error: Exception | None = None
 
-    for attempt in range(1, 31):
+    for _attempt in range(1, 31):
         try:
             Base.metadata.create_all(bind=engine)
             return
@@ -55,7 +59,7 @@ def health():
     return {"status": "ok"}
 
 
-if sentry_environment == "development":
+if app_env == "development":
     @app.get("/sentry-debug")
     def trigger_error():
         raise RuntimeError("Sentry test error from FaunaSense")

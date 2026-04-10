@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="875362b3-62c2-4f37-aded-08f3d7c02ef5" name="Changes" comment="feat: add load testing with locust for api performance evaluation">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    <list default="true" id="875362b3-62c2-4f37-aded-08f3d7c02ef5" name="Changes" comment="refactor: organise backend into routes, services, schemas and models">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -68,6 +69,7 @@
 }</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\trx12\PycharmProjects\wildlife-decision-support-dissertation\src" />
       <recent name="C:\Users\trx12\PycharmProjects\wildlife-decision-support-dissertation\monitoring" />
       <recent name="C:\Users\trx12\PycharmProjects\wildlife-decision-support-dissertation" />
       <recent name="C:\Users\trx12\PycharmProjects\wildlife-decision-support-dissertation\.github\workflows" />
@@ -109,7 +111,7 @@
       <workItem from="1773763563852" duration="602000" />
       <workItem from="1774295612561" duration="746000" />
       <workItem from="1775114019725" duration="5358000" />
-      <workItem from="1775573069256" duration="13178000" />
+      <workItem from="1775573069256" duration="16643000" />
     </task>
     <task id="LOCAL-00001" summary="feat(infra): containerised FastAPI + MySQL setup with Azure deployment&#10;&#10;- Added Dockerfile and docker-compose for API + MySQL services&#10;- Configured SQLAlchemy engine using environment-based DATABASE_URL&#10;- Implemented persistent MySQL volume and healthcheck&#10;- Added environment separation (.env for docker, .env.local for local dev)&#10;- Verified database models and table creation&#10;- Connected API container to MySQL via internal docker network&#10;- Deployed containerised API to Azure Web App&#10;- Added health endpoint validation and startup retry logic">
       <option name="closed" value="true" />
@@ -167,7 +169,15 @@
       <option name="project" value="LOCAL" />
       <updated>1775756809441</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="refactor: organise backend into routes, services, schemas and models">
+      <option name="closed" value="true" />
+      <created>1775761709772</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1775761709772</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -181,7 +191,8 @@
     <MESSAGE value="feat: integrate sentry error monitoring." />
     <MESSAGE value="feat: integrate Prometheus metrics and Grafana monitoring dashboard for API observability" />
     <MESSAGE value="feat: add load testing with locust for api performance evaluation" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add load testing with locust for api performance evaluation" />
+    <MESSAGE value="refactor: organise backend into routes, services, schemas and models" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactor: organise backend into routes, services, schemas and models" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/wildlife_decision_support_dissertation$main.coverage" NAME="main Coverage Results" MODIFIED="1775413281394" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/api" />

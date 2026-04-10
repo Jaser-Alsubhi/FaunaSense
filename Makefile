@@ -7,7 +7,7 @@ test:
 	python -m pytest -q --maxfail=1
 
 dev:
-	python -m uvicorn src.api.main:app --reload
+	python -m uvicorn src.main:app --reload
 
 docker-up:
 	docker-compose up --build

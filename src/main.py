@@ -11,7 +11,7 @@ from sqlalchemy.exc import OperationalError
 
 from src.database import engine
 from src.models import Base
-from .api.routes import reports, auth
+from .api.routes import reports, auth, map
 
 
 app_env = os.getenv("APP_ENV", "development").strip().lower()
@@ -81,3 +81,4 @@ if app_env == "development":
 
 app.include_router(reports.router)
 app.include_router(auth.router)
+app.include_router(map.router)

@@ -1,4 +1,13 @@
 import numpy as np
+from pathlib import Path
+import pytest
+
+# Skip tests if model artifact is not available (CI environment)
+MODEL_PATH = Path("artifacts_resnet_final_locked/resnet50_final_best.pth")
+
+if not MODEL_PATH.exists():
+    pytest.skip("Model artifact not available in CI.", allow_module_level=True)
+
 
 from project.src.services.anomaly import (
     l2_normalise,

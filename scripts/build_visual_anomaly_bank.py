@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 
@@ -117,7 +118,11 @@ def extract_features(
     coarse_patches = coarse_map.reshape(-1, coarse_map.shape[-1]) @ coarse_patch_proj
     coarse_patches = l2_normalise(coarse_patches.astype(np.float32))
 
-    return global_feat.astype(np.float32), fine_patches.astype(np.float32), coarse_patches.astype(np.float32)
+    return (
+        global_feat.astype(np.float32),
+        fine_patches.astype(np.float32),
+        coarse_patches.astype(np.float32),
+    )
 
 
 def sample_rows(matrix: np.ndarray, max_rows: int, rng: np.random.Generator) -> np.ndarray:
@@ -148,10 +153,13 @@ def percentile_float(values: np.ndarray, q: float) -> float:
 def safe_stats(values: np.ndarray) -> tuple[float, float]:
     if values.size == 0:
         return 0.0, 1.0
+
     mean = float(values.mean())
     std = float(values.std() + 1e-6)
+
     if std < 1e-6:
         std = 1.0
+
     return mean, std
 
 
@@ -168,12 +176,15 @@ def main() -> None:
 
     for species in CLASS_NAMES:
         species_dir = TRAIN_DIR / species
+
         if not species_dir.exists():
             continue
+
         for image_path in species_dir.iterdir():
             if image_path.suffix.lower() in {".jpg", ".jpeg", ".png"}:
                 probe_image = image_path
                 break
+
         if probe_image is not None:
             break
 
@@ -186,9 +197,21 @@ def main() -> None:
     with torch.no_grad():
         probe_global, probe_layer2, probe_layer3 = backbone(probe_x)
 
-    global_proj = make_projection(probe_global.shape[1], GLOBAL_PROJ_DIM, GLOBAL_PROJ_SEED)
-    fine_patch_proj = make_projection(probe_layer2.shape[1], FINE_PATCH_PROJ_DIM, FINE_PATCH_PROJ_SEED)
-    coarse_patch_proj = make_projection(probe_layer3.shape[1], COARSE_PATCH_PROJ_DIM, COARSE_PATCH_PROJ_SEED)
+    global_proj = make_projection(
+        probe_global.shape[1],
+        GLOBAL_PROJ_DIM,
+        GLOBAL_PROJ_SEED,
+    )
+    fine_patch_proj = make_projection(
+        probe_layer2.shape[1],
+        FINE_PATCH_PROJ_DIM,
+        FINE_PATCH_PROJ_SEED,
+    )
+    coarse_patch_proj = make_projection(
+        probe_layer3.shape[1],
+        COARSE_PATCH_PROJ_DIM,
+        COARSE_PATCH_PROJ_SEED,
+    )
 
     bank: dict[str, dict] = {
         "meta": {
@@ -253,12 +276,19 @@ def main() -> None:
         coarse_patch_matrix = np.concatenate(coarse_patch_features, axis=0)
 
         global_bank = sample_rows(global_matrix, MAX_GLOBAL_BANK_SAMPLES, rng)
-        fine_patch_bank = sample_rows(fine_patch_matrix, MAX_FINE_PATCH_BANK_SAMPLES, rng)
-        coarse_patch_bank = sample_rows(coarse_patch_matrix, MAX_COARSE_PATCH_BANK_SAMPLES, rng)
+        fine_patch_bank = sample_rows(
+            fine_patch_matrix,
+            MAX_FINE_PATCH_BANK_SAMPLES,
+            rng,
+        )
+        coarse_patch_bank = sample_rows(
+            coarse_patch_matrix,
+            MAX_COARSE_PATCH_BANK_SAMPLES,
+            rng,
+        )
 
         global_centroid = l2_normalise(global_matrix.mean(axis=0, keepdims=True))[0]
 
-        # Training distance distributions
         global_train_dists = self_knn_distances(global_bank, GLOBAL_K)
         fine_patch_train_dists = self_knn_distances(fine_patch_bank, FINE_PATCH_K)
         coarse_patch_train_dists = self_knn_distances(coarse_patch_bank, COARSE_PATCH_K)
@@ -267,22 +297,32 @@ def main() -> None:
         fine_patch_mean, fine_patch_std = safe_stats(fine_patch_train_dists)
         coarse_patch_mean, coarse_patch_std = safe_stats(coarse_patch_train_dists)
 
-        # Local z thresholds from distance distribution
         fine_patch_train_z = compute_patch_zscores(fine_patch_train_dists)
         coarse_patch_train_z = compute_patch_zscores(coarse_patch_train_dists)
 
         fine_local_moderate_z = max(1.6, percentile_float(fine_patch_train_z, 90))
-        fine_local_high_z = max(fine_local_moderate_z + 0.45, percentile_float(fine_patch_train_z, 97))
+        fine_local_high_z = max(
+            fine_local_moderate_z + 0.45,
+            percentile_float(fine_patch_train_z, 97),
+        )
 
         coarse_local_moderate_z = max(1.5, percentile_float(coarse_patch_train_z, 90))
-        coarse_local_high_z = max(coarse_local_moderate_z + 0.40, percentile_float(coarse_patch_train_z, 97))
+        coarse_local_high_z = max(
+            coarse_local_moderate_z + 0.40,
+            percentile_float(coarse_patch_train_z, 97),
+        )
 
-        # Generalised local severity thresholds
         local_top_moderate_z = min(fine_local_moderate_z, coarse_local_moderate_z)
         local_top_high_z = min(fine_local_high_z, coarse_local_high_z)
 
-        local_max_moderate_z = max(fine_local_moderate_z + 0.3, coarse_local_moderate_z + 0.3)
-        local_max_high_z = max(fine_local_high_z + 0.3, coarse_local_high_z + 0.3)
+        local_max_moderate_z = max(
+            fine_local_moderate_z + 0.3,
+            coarse_local_moderate_z + 0.3,
+        )
+        local_max_high_z = max(
+            fine_local_high_z + 0.3,
+            coarse_local_high_z + 0.3,
+        )
 
         hotspot_fraction_moderate = 0.10
         hotspot_fraction_high = 0.25
@@ -323,7 +363,7 @@ def main() -> None:
             f"{coarse_patch_bank.shape[0]} coarse refs"
         )
 
-    OUTPUT_PATH.write_text(json.dumps(bank))
+    OUTPUT_PATH.write_text(json.dumps(bank), encoding="utf-8")
     print(f"Saved visual anomaly bank to {OUTPUT_PATH}")
 
 

@@ -1,18 +1,24 @@
 import os
 import time
+from pathlib import Path
 
 import sentry_sdk
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from prometheus_fastapi_instrumentator import Instrumentator
 from sentry_sdk.integrations.fastapi import FastApiIntegration
 from sentry_sdk.integrations.starlette import StarletteIntegration
 from sqlalchemy.exc import OperationalError
 
-from src.database import engine
-from src.models import Base
-from .api.routes import reports, auth, map
+from project.src.database import engine
+from project.src.models import Base
+from project.src.api.routes import reports, auth, map
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+FRONTEND_DIR = PROJECT_ROOT / "frontend"
+DATA_DIR = PROJECT_ROOT.parent / "data"
 
 app_env = os.getenv("APP_ENV", "development").strip().lower()
 sentry_dsn = os.getenv("SENTRY_DSN", "").strip()
@@ -30,7 +36,7 @@ if sentry_dsn:
         send_default_pii=False,
     )
 
-app = FastAPI(title="Wildlife Decision Support api")
+app = FastAPI(title="Wildlife Decision Support API")
 
 app.add_middleware(
     CORSMiddleware,
@@ -39,6 +45,8 @@ app.add_middleware(
         "http://127.0.0.1:5500",
         "http://localhost:5501",
         "http://127.0.0.1:5501",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -56,16 +64,16 @@ def on_startup():
         try:
             Base.metadata.create_all(bind=engine)
             return
-        except OperationalError as e:
-            last_error = e
+        except OperationalError as error:
+            last_error = error
             time.sleep(2)
 
     raise RuntimeError(f"Database not ready after retries. Last error: {last_error}")
 
 
 @app.get("/")
-def root():
-    return {"message": "WildKind API is running. Visit /docs"}
+def serve_landing_page():
+    return FileResponse(FRONTEND_DIR / "index.html")
 
 
 @app.get("/health")
@@ -82,3 +90,15 @@ if app_env == "development":
 app.include_router(reports.router)
 app.include_router(auth.router)
 app.include_router(map.router)
+
+app.mount(
+    "/data",
+    StaticFiles(directory=str(DATA_DIR)),
+    name="data",
+)
+
+app.mount(
+    "/",
+    StaticFiles(directory=str(FRONTEND_DIR), html=True),
+    name="frontend",
+)

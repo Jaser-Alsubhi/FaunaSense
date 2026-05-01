@@ -2,16 +2,14 @@ name: CD Deploy to Azure VM
 
 on:
   push:
-    branches:
-      - main
-  workflow_dispatch:
+    branches: [ main ]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: SSH Deploy
+      - name: Deploy on Azure VM
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.AZURE_VM_HOST }}
@@ -19,6 +17,21 @@ jobs:
           key: ${{ secrets.AZURE_VM_KEY }}
           script: |
             cd ~/wildlife-decision-support-dissertation
+
+            echo "Pull latest code"
+            git pull origin main
+
+            echo "Stop containers"
             docker compose down
+
+            echo "Build API"
             docker compose build api
+
+            echo "Start containers"
             docker compose up -d
+
+            echo "Wait for API..."
+            sleep 10
+
+            echo "Health check..."
+            curl -f http://localhost:8000/health || exit 1

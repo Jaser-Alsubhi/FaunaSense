@@ -1,9 +1,10 @@
 import numpy as np
 import pytest
+from pathlib import Path
 
 MODEL_PATH = "artifacts/artifacts_resnet_final_locked/resnet50_final_best.pth"
 
-if not MODEL_PATH.exists():
+if not Path(MODEL_PATH).exists():
     pytest.skip("Model artifact not available in CI.", allow_module_level=True)
 
 from project.src.services.anomaly import (  # noqa: E402

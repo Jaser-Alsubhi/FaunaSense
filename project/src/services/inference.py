@@ -1,11 +1,13 @@
-from __future__ import annotations
+from pathlib import Path
 
 import torch
 import torch.nn.functional as F
 from PIL import Image
 from torchvision import models, transforms
 
-MODEL_PATH = "artifacts/artifacts_resnet_final_locked/resnet50_final_best.pth"
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+MODEL_PATH = PROJECT_ROOT / "artifacts" / "artifacts_resnet_final_locked" / "resnet50_final_best.pth"
 
 CLASS_NAMES = [
     "badger",

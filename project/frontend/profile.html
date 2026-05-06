@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | FaunaSense</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="auth-body">
+
+  <header class="top-header">
+    <div class="brand-wrap">
+      <a href="index.html" class="brand-link">
+        <img src="FaunaSense1.png" alt="FaunaSense logo" class="brand-logo-img" />
+      </a>
+    </div>
+
+    <nav class="main-nav">
+      <a href="dashboard.html" class="nav-item">Dashboard</a>
+      <a href="map.html" class="nav-item">Map</a>
+      <a href="rescue.html" class="nav-item">Rescue</a>
+      <a href="profile.html" class="nav-item active">Profile</a>
+    </nav>
+  </header>
+
+  <main class="profile-shell">
+
+    <section class="profile-card">
+      <div class="profile-actions">
+        <button id="edit-profile-btn" type="button">Edit Profile</button>
+        <button id="logout-btn" type="button">Logout</button>
+      </div>
+
+      <label for="profile-photo-input" class="profile-avatar">
+        <img id="profile-photo" class="hidden" alt="Profile photo" />
+        <span id="profile-initial">U</span>
+        <small>Change photo</small>
+      </label>
+
+      <input id="profile-photo-input" type="file" accept="image/*" hidden />
+
+      <p id="profile-username" class="profile-username">@username</p>
+      <h1 id="profile-name">Name</h1>
+      <p id="profile-bio" class="profile-bio">No bio added yet.</p>
+
+      <div class="profile-mini-meta">
+        <p><strong id="total-encounters">0</strong> encounters</p>
+      </div>
+
+      <p id="profile-xp-label" class="profile-xp-label">Level 1 · 0 / 100 XP</p>
+
+      <div class="profile-xp-bar">
+        <div id="profile-xp-fill"></div>
+      </div>
+    </section>
+
+    <section class="profile-encounters-section">
+      <h2>My Encounters</h2>
+
+      <div id="profile-encounters" class="profile-encounters-grid">
+        <article class="profile-empty-card">
+          <h3>Loading...</h3>
+          <p>Fetching your encounters.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <section id="profile-edit-modal" class="profile-modal hidden">
+    <div class="profile-modal-card">
+      <h2>Edit Profile</h2>
+
+      <div class="auth-field">
+        <label for="edit-name">Name</label>
+        <input id="edit-name" type="text" placeholder="Enter your name" />
+      </div>
+
+      <div class="auth-field">
+        <label for="edit-username">Username</label>
+        <input id="edit-username" type="text" placeholder="Enter username" />
+      </div>
+
+      <div class="auth-field">
+        <label for="edit-bio">Bio</label>
+        <textarea id="edit-bio" rows="4" placeholder="Write a short bio"></textarea>
+      </div>
+
+      <div class="profile-modal-actions">
+        <button id="cancel-edit-profile" type="button">Cancel</button>
+        <button id="save-edit-profile" type="button">Save Changes</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="profile.js?v=3"></script>
+</body>
+</html>

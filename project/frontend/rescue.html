@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaunaSense - Rescue Organisations</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-shell rescue-page-shell">
+    <section class="rescue-page-panel">
+      <div class="rescue-page-header">
+        <h1>Nearby Rescue Organisations</h1>
+        <p>
+          Rescue organisations are ranked by distance from the encounter location.
+          Use the directions link for navigation or the phone and email options
+          to contact the organisation directly.
+        </p>
+      </div>
+
+      <div id="rescue-page-list" class="rescue-page-list"></div>
+
+      <div id="rescue-empty-state" class="rescue-empty-card hidden">
+        <h3>No rescue organisations available</h3>
+        <p>
+          No rescue data was found for this encounter. Return to the encounter page
+          and run an analysis first.
+        </p>
+        <a href="submitencounter.html" class="rescue-action primary">Back to Encounter</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="navbar.js"></script>
+  <script src="rescue.js"></script>
+</body>
+</html>

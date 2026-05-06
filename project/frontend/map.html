@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaunaSense - Map</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-shell">
+    <section class="map-dashboard">
+
+      <!-- HERO -->
+      <div class="map-hero">
+        <div>
+          <p class="map-eyebrow">Community Encounter Overview</p>
+          <h1>Interactive Wildlife Encounter Map</h1>
+          <p class="map-description">
+            Explore wildlife encounters submitted by users around you. The map dynamically updates
+            based on your view area and highlights potential risks using intelligent classification.
+          </p>
+        </div>
+
+        <a href="submitencounter.html" class="map-submit-link">
+          Submit New Encounter
+        </a>
+      </div>
+
+      <!-- STATS -->
+      <div class="map-stats-grid">
+        <article class="map-stat-card">
+          <span class="map-stat-label">Total Encounters</span>
+          <strong id="total-encounters">0</strong>
+        </article>
+
+        <article class="map-stat-card">
+          <span class="map-stat-label">Normal Observations</span>
+          <strong id="normal-encounters">0</strong>
+        </article>
+
+        <article class="map-stat-card">
+          <span class="map-stat-label">Possible Displacement</span>
+          <strong id="displacement-encounters">0</strong>
+        </article>
+
+        <article class="map-stat-card">
+          <span class="map-stat-label">Potential Concern</span>
+          <strong id="concern-encounters">0</strong>
+        </article>
+      </div>
+
+      <!-- RADIUS INFO (ONLY ONE) -->
+      <p id="radius-label" class="map-radius-note">
+        Showing encounters within 25 km of the current map centre.
+      </p>
+
+      <!-- MAP CARD -->
+      <div class="map-card">
+        <div class="map-card-header">
+          <div>
+            <h2>Wildlife Encounter Locations</h2>
+            <p>Click any marker to view detailed encounter information.</p>
+          </div>
+
+          <div class="map-status-chips">
+            <span class="map-status-chip chip-green">
+              <span></span> Normal
+            </span>
+            <span class="map-status-chip chip-yellow">
+              <span></span> Possible displacement
+            </span>
+            <span class="map-status-chip chip-red">
+              <span></span> Potential concern
+            </span>
+          </div>
+        </div>
+
+        <div class="map-frame-polished">
+          <div id="encounter-map"></div>
+        </div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div id="map-empty-state" class="map-empty-card hidden">
+        <h3>No encounters available</h3>
+        <p>Submit an encounter first to view it on the map.</p>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="navbar.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>

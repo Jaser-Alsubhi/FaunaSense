@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaunaSense</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-shell">
+    <section id="upload-panel" class="upload-panel-lowfi">
+      <form id="upload-form" class="upload-form-lowfi">
+        <p class="upload-title">Upload a photo of the wildlife encounter</p>
+
+        <label for="file" class="upload-dropzone">
+          <div class="upload-dropzone-inner">
+            <span class="upload-file-text" id="upload-file-text">Choose image</span>
+          </div>
+          <input type="file" id="file" name="file" accept="image/*" required />
+        </label>
+
+        <div class="hidden-coordinates">
+          <input type="number" id="latitude" name="latitude" step="any" required readonly />
+          <input type="number" id="longitude" name="longitude" step="any" required readonly />
+        </div>
+
+        <div class="field">
+          <label for="notes">Description</label>
+          <textarea id="notes" name="notes" rows="4" class="description-box"></textarea>
+        </div>
+
+        <button type="submit" class="submit-lowfi-btn">Submit Encounter</button>
+      </form>
+    </section>
+
+    <section id="loading-card" class="state-card hidden">
+      <p>Processing encounter...</p>
+    </section>
+
+    <section id="error-card" class="state-card state-error hidden">
+      <h3>Error</h3>
+      <p id="error-message"></p>
+    </section>
+
+    <section id="analysis-page" class="analysis-page hidden">
+      <div class="analysis-top">
+        <div class="image-card">
+          <img id="analysis-image" src="" alt="Encounter image" />
+        </div>
+
+        <div class="analysis-summary">
+          <h2 class="species-heading">
+            Species:
+            <span id="species-name-highlight">-</span>
+          </h2>
+
+          <div class="confidence-pill high" id="confidence-pill">
+            <div class="confidence-bars" id="confidence-bars" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span id="confidence-pill-text">High confidence</span>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-item">
+              <div class="summary-icon" id="status-icon"></div>
+              <div>
+                <p class="summary-label">Encounter Status</p>
+                <p class="summary-value" id="encounter-status">-</p>
+              </div>
+            </div>
+
+            <div class="summary-item">
+              <div class="summary-icon" id="concern-icon"></div>
+              <div>
+                <p class="summary-label">Risk Level</p>
+                <p class="summary-value" id="potential-concern">-</p>
+              </div>
+            </div>
+
+            <div class="summary-item">
+              <div class="summary-icon" id="date-icon"></div>
+              <div>
+                <p class="summary-label">Date</p>
+                <p class="summary-value" id="analysis-date">-</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-panel">
+            <div class="metric-box">
+              <div class="metric-icon" id="confidence-metric-icon"></div>
+              <p class="metric-title">Confidence Score</p>
+              <p class="metric-value" id="confidence-score">-</p>
+              <p class="metric-sub" id="confidence-score-text">-</p>
+            </div>
+
+            <div class="metric-box">
+              <div class="metric-icon" id="anomaly-metric-icon"></div>
+              <p class="metric-title">Visual Anomaly</p>
+              <p class="metric-value" id="anomaly-score">-</p>
+              <p class="metric-sub" id="anomaly-score-text">-</p>
+            </div>
+
+            <div class="metric-box">
+              <div class="metric-icon" id="location-metric-icon"></div>
+              <p class="metric-title">Location Status</p>
+              <p class="metric-value metric-emphasis" id="location-status-value">-</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-panel">
+        <div class="info-header">
+          <div>
+            <h3>Species Information</h3>
+            <p>Information about the species, habitat, and behaviour.</p>
+          </div>
+        </div>
+
+        <div class="info-body">
+          <p id="species-description">-</p>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="save-encounter-btn" class="action-btn" type="button">
+          <span>Submit Another Encounter</span>
+        </button>
+
+        <button id="contact-rescues-btn" class="action-btn" type="button">
+          <span>Contact Rescues</span>
+        </button>
+      </div>
+
+      <section id="rescue-panel" class="rescue-panel hidden">
+        <h3>Nearby Rescue Organisations</h3>
+        <ul id="rescues-list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="./navbar.js"></script>
+  <script src="./app.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MFA Setup | FaunaSense</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="auth-body">
+  <header class="top-header">
+    <div class="brand-wrap">
+      <a href="index.html" class="brand-link">
+        <img src="FaunaSense1.png" alt="FaunaSense logo" class="brand-logo-img" />
+      </a>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html" class="nav-item">Home</a>
+      <a href="map.html" class="nav-item">Map</a>
+      <a href="rescue.html" class="nav-item">Rescue</a>
+      <a href="login.html" class="nav-item">Login</a>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card mfa-card">
+      <h1>Secure your account</h1>
+
+      <p class="auth-subtitle">
+        Scan the QR code using an authenticator app, then enter the 6-digit code.
+      </p>
+
+      <div class="mfa-qr-wrapper">
+        <img id="qr-code" class="mfa-qr" alt="MFA QR code" />
+      </div>
+
+      <div class="mfa-input-row">
+        <input id="mfa-code" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code" />
+        <button id="verify-btn" type="button">Verify</button>
+      </div>
+
+      <p id="mfa-error" class="auth-error hidden"></p>
+    </section>
+  </main>
+
+  <script src="mfa.js"></script>
+</body>
+</html>

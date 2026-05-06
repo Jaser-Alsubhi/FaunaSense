@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | FaunaSense</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="auth-body">
+
+  <!-- EXACT SAME HEADER AS SIGNUP -->
+  <header class="top-header">
+    <div class="brand-wrap">
+      <a href="index.html" class="brand-link">
+        <img src="FaunaSense1.png" alt="FaunaSense logo" class="brand-logo-img" />
+      </a>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html" class="nav-item">Home</a>
+      <a href="map.html" class="nav-item">Map</a>
+      <a href="rescue.html" class="nav-item">Rescue</a>
+      <a href="login.html" class="nav-item active">Login</a>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="auth-page">
+    <section class="auth-card">
+
+      <h1>Log in</h1>
+
+      <p class="auth-subtitle">
+        Log in to continue your wildlife observations.
+      </p>
+
+      <form id="login-form" class="auth-form">
+
+        <!-- EMAIL -->
+        <div class="auth-field">
+          <label for="email">Email</label>
+          <input id="email" type="email" required placeholder="Enter email address" />
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input id="password" type="password" required placeholder="Enter password" />
+        </div>
+
+        <!-- MFA FIELD (clean + aligned) -->
+        <div class="auth-field">
+          <label for="mfa_code">Authentication code</label>
+          <input
+            id="mfa_code"
+            type="text"
+            maxlength="6"
+            placeholder="Enter 6-digit code"
+          />
+        </div>
+
+        <!-- ERROR -->
+        <p id="login-error" class="auth-error hidden"></p>
+
+        <!-- BUTTON -->
+        <button type="submit" class="auth-submit-btn">Log In</button>
+
+        <p class="auth-switch">
+          Don’t have an account?
+          <a href="signup.html">Sign up</a>
+        </p>
+
+      </form>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

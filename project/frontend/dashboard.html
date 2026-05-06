@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | FaunaSense</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="auth-body">
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="brand-wrap">
+      <a href="index.html" class="brand-link">
+        <img src="FaunaSense1.png" alt="FaunaSense logo" class="brand-logo-img" />
+      </a>
+    </div>
+
+    <nav class="main-nav">
+      <a href="dashboard.html" class="nav-item active">Dashboard</a>
+      <a href="map.html" class="nav-item">Map</a>
+      <a href="rescue.html" class="nav-item">Rescue</a>
+      <a href="profile.html" class="nav-item">Profile</a>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="dashboard-shell">
+
+    <section class="dashboard-layout">
+
+      <!-- LEFT: RECENT ENCOUNTERS -->
+      <aside class="dashboard-side-card side-medium">
+        <h2>Recent Encounters</h2>
+
+        <div id="recent-encounters" class="recent-list">
+          <div class="empty-dashboard-box">
+            <h3>Loading...</h3>
+            <p>Fetching your encounters</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER -->
+      <section class="dashboard-centre">
+        <div class="dashboard-welcome">
+
+          <h1>Welcome to FaunaSense</h1>
+
+          <p>
+            Report wildlife encounters and help improve wildlife awareness.
+          </p>
+
+          <a href="submitencounter.html" class="dashboard-submit-btn">
+            Submit Encounter
+          </a>
+
+        </div>
+      </section>
+
+      <!-- RIGHT: TIPS -->
+      <aside class="dashboard-side-card dashboard-tips-card side-medium">
+        <h2>Wildlife Tips</h2>
+
+        <div class="dashboard-tip-display">
+
+          <!-- THIS is what your JS needs -->
+          <div id="dashboard-tip-text">
+            <!-- JS will inject 6 rotating tips here -->
+          </div>
+
+        </div>
+      </aside>
+
+    </section>
+
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

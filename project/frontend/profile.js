@@ -39,18 +39,18 @@ async function loadProfile() {
     }
 
     const encounters = await response.json();
-
     const xp = encounters.length * 25;
     const level = Math.floor(xp / 100) + 1;
     const nextLevelXp = level * 100;
     const currentLevelStart = (level - 1) * 100;
     const progress = ((xp - currentLevelStart) / 100) * 100;
 
-    totalEncounters.textContent = encounters.length;
-    profileXpLabel.textContent = `Level ${level} · ${xp} / ${nextLevelXp} XP`;
-    profileXpFill.style.width = `${progress}%`;
+totalEncounters.textContent = encounters.length;
+profileXpLabel.textContent = `Level ${level} · ${xp} / ${nextLevelXp} XP`;
+profileXpFill.style.width = `${progress}%`;
 
     renderEncounters(encounters.slice(0, 6));
+
   } catch (error) {
     profileEncounters.innerHTML = `
       <article class="profile-empty-card">
@@ -63,11 +63,7 @@ async function loadProfile() {
 
 function loadProfileDetails() {
   const storedName = localStorage.getItem("profile_name");
-  const storedUsername =
-    localStorage.getItem("profile_username") ||
-    localStorage.getItem("current_username") ||
-    "User";
-
+  const storedUsername = localStorage.getItem("profile_username") || localStorage.getItem("current_username") || "User";
   const storedBio = localStorage.getItem("profile_bio") || "No bio added yet.";
   const storedPhoto = localStorage.getItem("profile_photo");
 
@@ -99,79 +95,34 @@ function renderEncounters(encounters) {
     return;
   }
 
-  profileEncounters.innerHTML = encounters
-    .map((encounter) => {
-      const imageUrl = encounter.image_path
-        ? `http://127.0.0.1:8000/${encounter.image_path.replace("\\", "/")}`
-        : null;
+  profileEncounters.innerHTML = encounters.map(encounter => {
 
-      const displayStatus = getDisplayStatus(encounter);
+    const imageUrl = encounter.image_path
+      ? `http://127.0.0.1:8000/${encounter.image_path.replace("\\", "/")}`
+      : null;
 
-      return `
-        <article class="profile-encounter-card">
+    return `
+      <article class="profile-encounter-card">
 
-          <div class="profile-encounter-thumb">
-            ${
-              imageUrl
-                ? `<img src="${imageUrl}" alt="${encounter.species_name}" />`
-                : `<span>${getInitial(encounter.species_name)}</span>`
-            }
-          </div>
+        <div class="profile-encounter-thumb">
+          ${
+            imageUrl
+              ? `<img src="${imageUrl}" alt="${encounter.species_name}" />`
+              : `<span>${getInitial(encounter.species_name)}</span>`
+          }
+        </div>
 
-          <div class="profile-encounter-content">
-            <h3>${formatText(encounter.species_name)}</h3>
+        <div class="profile-encounter-content">
+          <h3>${formatText(encounter.species_name)}</h3>
+          <p class="${getStatusClass(encounter.decision_label)}">
+            ${formatText(encounter.decision_label)}
+          </p>
+          <span>${formatDate(encounter.created_at)}</span>
+        </div>
 
-            <p class="${getStatusClass(displayStatus.key)}">
-              ${displayStatus.label}
-            </p>
-
-            <span>${formatDate(encounter.created_at)}</span>
-          </div>
-
-        </article>
-      `;
-    })
-    .join("");
-}
-
-function getDisplayStatus(encounter) {
-  const decision = (encounter.decision_label || "").toLowerCase();
-  const spatial = (encounter.spatial_status || "").toLowerCase();
-  const anomalyScore = Number(encounter.anomaly_score || 0);
-  const anomalyFlag = Boolean(encounter.anomaly_flag);
-
-  if (decision === "high_risk" || anomalyScore >= 0.75) {
-    return {
-      key: "high_risk",
-      label: "High Risk",
-    };
-  }
-
-  if (decision === "potential_displacement" || spatial === "unusual" || spatial === "out_of_range") {
-    return {
-      key: "potential_displacement",
-      label: "Potential Displacement",
-    };
-  }
-
-  if (anomalyFlag || anomalyScore >= 0.55 || decision === "uncertain") {
-    return {
-      key: "needs_caution",
-      label: "Needs Caution",
-    };
-  }
-
-  if (decision === "normal") {
-    return {
-      key: "normal",
-      label: "Typical",
-    };
-  }
-
-  return {
-    key: "pending",
-    label: "Pending",
-  };
+      </article>
+    `;
+  }).join("");
 }
 
 function getInitial(text) {
@@ -181,17 +132,15 @@ function getInitial(text) {
 
 function formatText(text) {
   if (!text) return "Unknown";
-
   return text
     .replaceAll("_", " ")
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+    .replace(/\b\w/g, letter => letter.toUpperCase());
 }
 
 function getStatusClass(label) {
   if (label === "high_risk") return "status-high";
   if (label === "normal") return "status-normal";
   if (label === "potential_displacement") return "status-warning";
-  if (label === "needs_caution") return "status-warning";
   return "status-pending";
 }
 
@@ -204,7 +153,7 @@ function formatDate(dateString) {
   return date.toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
-    year: "numeric",
+    year: "numeric"
   });
 }
 
@@ -227,10 +176,7 @@ profilePhotoInput.addEventListener("change", () => {
 
 editProfileBtn.addEventListener("click", () => {
   editName.value = localStorage.getItem("profile_name") || profileName.textContent;
-  editUsername.value =
-    localStorage.getItem("profile_username") ||
-    localStorage.getItem("current_username") ||
-    "";
+  editUsername.value = localStorage.getItem("profile_username") || localStorage.getItem("current_username") || "";
   editBio.value = localStorage.getItem("profile_bio") || "";
   editModal.classList.remove("hidden");
 });

@@ -443,8 +443,6 @@ def compute_visual_anomaly(
     )
     coarse_local_score = score_from_z(coarse_local_z)
 
-    # Multi-scale local fusion
-    local_score = 0.50 * fine_local_score + 0.50 * coarse_local_score
 
     fine_hotspot_fraction = float(np.mean(fine_per_patch_z >= float(species_entry["fine_local_moderate_z"])))
     coarse_hotspot_fraction = float(np.mean(coarse_per_patch_z >= float(species_entry["coarse_local_moderate_z"])))
@@ -525,10 +523,7 @@ def compute_visual_anomaly(
 
     fine_local_high_z = float(species_entry["fine_local_high_z"])
     fine_local_moderate_z = float(species_entry["fine_local_moderate_z"])
-    coarse_local_high_z = float(species_entry["coarse_local_high_z"])
     coarse_local_moderate_z = float(species_entry["coarse_local_moderate_z"])
-
-    hotspot_fraction_high = float(species_entry["hotspot_fraction_high"])
     hotspot_fraction_moderate = float(species_entry["hotspot_fraction_moderate"])
 
     if (

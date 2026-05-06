@@ -17,12 +17,12 @@ venv/
 .env
 *.env
 .env.local
-project/.env.local
+.env.local
 
 # Data, datasets, models, generated artefacts
 data/
 dataset/
-project/data/
+artifacts/data/
 artifacts*/
 project/artifacts*/
 *.pt

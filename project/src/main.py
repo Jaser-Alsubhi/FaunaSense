@@ -12,9 +12,9 @@ from sentry_sdk.integrations.fastapi import FastApiIntegration
 from sentry_sdk.integrations.starlette import StarletteIntegration
 from sqlalchemy.exc import OperationalError
 
+from project.src.api.routes import auth, map, reports
 from project.src.database import engine
 from project.src.models import Base
-from project.src.api.routes import reports, auth, map
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
@@ -41,12 +41,13 @@ app = FastAPI(title="Wildlife Decision Support API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5500",
-        "http://127.0.0.1:5500",
-        "http://localhost:5501",
-        "http://127.0.0.1:5501",
-        "http://localhost:8000",
         "http://127.0.0.1:8000",
+        "http://localhost:8000",
+        "http://127.0.0.1:5500",
+        "http://localhost:5500",
+        "http://127.0.0.1:63342",
+        "http://localhost:63342",
+        "null",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -82,6 +83,7 @@ def health():
 
 
 if app_env == "development":
+
     @app.get("/sentry-debug")
     def trigger_error():
         raise RuntimeError("Sentry test error from FaunaSense")
@@ -91,11 +93,12 @@ app.include_router(reports.router)
 app.include_router(auth.router)
 app.include_router(map.router)
 
-app.mount(
-    "/data",
-    StaticFiles(directory=str(DATA_DIR)),
-    name="data",
-)
+if DATA_DIR.exists():
+    app.mount(
+        "/data",
+        StaticFiles(directory=str(DATA_DIR)),
+        name="data",
+    )
 
 app.mount(
     "/",

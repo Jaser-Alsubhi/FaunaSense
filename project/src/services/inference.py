@@ -5,7 +5,7 @@ import torch.nn.functional as F
 from PIL import Image
 from torchvision import models, transforms
 
-MODEL_PATH = "artifacts_resnet_final_locked/resnet50_final_best.pth"
+MODEL_PATH = "artifacts/artifacts_resnet_final_locked/resnet50_final_best.pth"
 
 CLASS_NAMES = [
     "badger",

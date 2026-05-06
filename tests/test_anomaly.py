@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-MODEL_PATH = Path("artifacts_resnet_final_locked/resnet50_final_best.pth")
+MODEL_PATH = "artifacts/artifacts_resnet_final_locked/resnet50_final_best.pth"
 
 if not MODEL_PATH.exists():
     pytest.skip("Model artifact not available in CI.", allow_module_level=True)

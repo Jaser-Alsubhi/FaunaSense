@@ -14,7 +14,7 @@ from torchvision import models
 
 from project.src.services.inference import CLASS_NAMES, DEVICE, IMAGE_TRANSFORM, MODEL_PATH
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 BANK_PATH = PROJECT_ROOT / "artifacts_visual_anomaly_bank.json"
 OVERLAY_DIR = PROJECT_ROOT / "data" / "anomaly_overlays"
 OVERLAY_DIR.mkdir(parents=True, exist_ok=True)

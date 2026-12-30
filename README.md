@@ -17,7 +17,42 @@ FaunaSense is a full-stack wildlife decision-support platform designed to analys
 
 The system accepts an animal image and location, predicts the most likely species, evaluates whether the encounter appears visually unusual or geographically inconsistent, and provides contextual guidance and nearby rescue recommendations when required.
 
-The project was developed as part of a final-year Computer Science dissertation focused on combining artificial intelligence, geospatial reasoning, and software engineering into a unified decision-support workflow.
+The project was developed as part of a final-year software engineering dissertation focused on combining artificial intelligence, geospatial reasoning, and software engineering into a unified decision-support workflow.
+
+---
+
+# How It Works
+
+```mermaid
+flowchart LR
+    A["Photo and location"] --> B["ResNet50 species classifier"]
+    B --> C["Visual anomaly check against healthy reference photos"]
+    B --> D["GBIF location check (Haversine distance)"]
+    C --> E["Rule-based decision engine"]
+    D --> E
+    E --> F["Risk level and species information"]
+    E --> G["Nearby rescue organisations with directions"]
+```
+
+1. The user uploads a photo of an animal together with its location.
+2. A fine-tuned ResNet50 identifies the species.
+3. An unsupervised anomaly detector compares the photo with healthy reference photos of the same species.
+4. The location is checked against GBIF occurrence records to see whether the species is expected nearby.
+5. A rule-based engine combines the results into a risk level and, when needed, recommends nearby rescue organisations.
+
+FaunaSense gives an initial indication only. It is not a veterinary diagnosis.
+
+## Tech Stack
+
+| Area | Technology |
+|---|---|
+| Backend | Python 3.12, FastAPI, Uvicorn, SQLAlchemy |
+| Machine learning | PyTorch, ResNet50 (transfer learning) |
+| Database | MySQL 8 |
+| Frontend | HTML, CSS, JavaScript, Leaflet, OpenStreetMap |
+| Infrastructure | Docker Compose, Nginx |
+| Quality | pytest, ruff, GitHub Actions, Locust |
+| Observability | Prometheus, Grafana, Sentry |
 
 ---
 
@@ -234,7 +269,7 @@ The platform is fully containerised using Docker Compose.
 |---|---|
 | Docker | Containerisation |
 | Docker Compose | Multi-service orchestration |
-| Azure VM | Cloud deployment |
+| Azure VM | Cloud deployment (used during development) |
 | Nginx | Reverse proxy |
 | GitHub Actions | CI/CD automation |
 | Prometheus | Metrics collection |
@@ -255,7 +290,7 @@ The CI/CD workflow performs:
 # Repository Structure
 
 ```text
-wildlife-decision-support-dissertation/
+FaunaSense/
 │
 ├── .github/                # GitHub Actions workflows
 ├── monitoring/             # Prometheus and Grafana configuration
@@ -295,9 +330,32 @@ wildlife-decision-support-dissertation/
 ## Clone Repository
 
 ```bash
-git clone https://github.com/newcastleuniversity-computing/wildlife-decision-support-dissertation.git
-cd wildlife-decision-support-dissertation
+git clone https://github.com/Jaser-Alsubhi/FaunaSense.git
+cd FaunaSense
 ```
+
+---
+
+## Configure Environment
+
+Copy the example environment file and adjust the values if needed:
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell use `Copy-Item .env.example .env`.
+
+---
+
+## Model Files
+
+The trained model weights (about 94 MB) and the anomaly reference bank (about 120 MB) are not stored in this repository because of GitHub's file size limit. The application expects them at these paths:
+
+- `artifacts_resnet_final_locked/resnet50_final_best.pth`
+- `project/artifacts_visual_anomaly_bank.json`
+
+The anomaly bank can be rebuilt from healthy training photos with `python scripts/build_visual_anomaly_bank.py`. Without the model file the API will not start, and without the anomaly bank image uploads will fail.
 
 ---
 
@@ -502,7 +560,7 @@ Deployment evidence showing the system being prepared for hosted execution.
 
 ## Azure Deployment
 
-Deployment of the FaunaSense platform on a Linux-based Azure virtual machine.
+Deployment of the FaunaSense platform on a Linux-based Azure virtual machine during development.
 
 ![Azure Deployment](docs/Azure.png)
 
@@ -607,4 +665,4 @@ The dissertation investigates how computer vision, anomaly detection, and spatia
 
 # License
 
-This project is intended for academic and research purposes.
+Released under the MIT License. See [LICENSE](LICENSE).

@@ -49,6 +49,62 @@ RESCUE_ORGANISATIONS: list[dict[str, Any]] = [
 {"name": "Scottish Wildlife Trust","location": "Edinburgh, Scotland","lat": 55.9533,"lon": -3.1883,"phone": "0131 312 7765","email": "enquiries@swt.org.uk","website": "https://scottishwildlifetrust.org.uk"},
 {"name": "Scottish SPCA","location": "Glasgow, Scotland","lat": 55.8642,"lon": -4.2518,"phone": "03000 999 999","email": "info@scottishspca.org","website": "https://www.scottishspca.org"},
 
+# ================= SAUDI ARABIA =================
+# NOTE: Unlike the UK entries above, Saudi Arabia has no dense network of
+# dedicated wildlife rescue charities. These are real, verified veterinary
+# clinics and animal welfare organisations (verified via Google Places,
+# August 2026) that represent the actual available escalation path for an
+# injured wild animal in each region. Distinguish them from the UK's
+# wildlife-specific trusts in any writeup, they are not the same category
+# of organisation, they're the closest real substitute given what exists.
+# 'org_type' field added so the frontend/dissertation can distinguish these
+# from dedicated wildlife rescues if you want to display or discuss that.
+
+{"name": "National Center for Wildlife (NCW)", "location": "Ulaishah, Riyadh", "lat": 24.6376131, "lon": 46.6923423, "phone": "", "email": "", "website": "https://www.ncw.gov.sa", "org_type": "national_wildlife_authority"},
+{"name": "Rahmah for Animal Welfare", "location": "Qurtubah, Riyadh", "lat": 24.8136925, "lon": 46.7338393, "phone": "+966 50 973 0031", "email": "", "website": "", "org_type": "animal_welfare_ngo"},
+
+{"name": "Nawara Veterinary Clinic", "location": "Al Aziziyah, Riyadh", "lat": 24.5838683, "lon": 46.7521771, "phone": "+966 50 272 7842", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "K9 Veterinary Hospital", "location": "Al Olaya, Riyadh", "lat": 24.6959634, "lon": 46.7013087, "phone": "+966 11 290 0036", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "KRAMAN Veterinary Clinic", "location": "Al Aziziyah, Riyadh", "lat": 24.5841182, "lon": 46.7525217, "phone": "+966 50 702 0017", "email": "info@karamanvet.sa", "website": "https://karamanvet.sa", "org_type": "veterinary_clinic"},
+{"name": "Elite Veterinary Clinic", "location": "Qurtubah, Riyadh", "lat": 24.8336449, "lon": 46.7349109, "phone": "+966 9200 11626", "email": "", "website": "http://evcsaudi.com", "org_type": "veterinary_clinic"},
+{"name": "Pulse Care Pet Clinic", "location": "King Faisal District, Riyadh", "lat": 24.7704308, "lon": 46.7805689, "phone": "+966 59 750 0419", "email": "", "website": "", "org_type": "veterinary_clinic"},
+
+{"name": "Pets Oasis Vet Clinic", "location": "Al Bawadi, Jeddah", "lat": 21.5899236, "lon": 39.1747969, "phone": "+966 9200 35359", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "Pretty Pet Clinic", "location": "Al Faisaliyyah, Jeddah", "lat": 21.5732327, "lon": 39.1714311, "phone": "+966 56 990 3907", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "Canadian Care Veterinary Clinic", "location": "Al Zahra, Jeddah", "lat": 21.5913626, "lon": 39.1314488, "phone": "+966 9200 35557", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "Petopia Veterinary Clinic", "location": "Ash Shati, Jeddah", "lat": 21.6003125, "lon": 39.1205625, "phone": "+966 9200 33654", "email": "", "website": "", "org_type": "veterinary_clinic"},
+
+{"name": "Khobar Veterinary Clinic", "location": "Rakah, Dammam", "lat": 26.3679736, "lon": 50.1818534, "phone": "+966 55 740 7289", "email": "khobarvet@hotmail.com", "website": "", "org_type": "veterinary_clinic"},
+{"name": "Oka Veterinary Clinic", "location": "Aliskan, Dammam", "lat": 26.4239916, "lon": 50.1166602, "phone": "+966 9200 35256", "email": "", "website": "", "org_type": "veterinary_clinic"},
+
+{"name": "Claws Clinic", "location": "Batha Quraish, Mecca", "lat": 21.3720213, "lon": 39.8357408, "phone": "+966 55 310 0559", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "Al-Aqsa Veterinary Clinic", "location": "Al Kakiyyah, Mecca", "lat": 21.3721702, "lon": 39.8052355, "phone": "+966 50 054 6054", "email": "", "website": "", "org_type": "veterinary_clinic"},
+
+{"name": "Care Land Vet Clinic", "location": "Al Ihn, Medina", "lat": 24.4234848, "lon": 39.6385456, "phone": "+966 53 977 7477", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "Deli Veterinary Clinic", "location": "Mudhainib, Medina", "lat": 24.4442808, "lon": 39.6760196, "phone": "+966 54 399 0059", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "Pulse of Joy Veterinary Clinic", "location": "Al Mabuth, Medina", "lat": 24.4871854, "lon": 39.6798808, "phone": "+966 56 659 6026", "email": "", "website": "", "org_type": "veterinary_clinic"},
+
+{"name": "Yazeed Al-Mutakamila Veterinary Clinic", "location": "Murujal Amir, Tabuk", "lat": 28.4321212, "lon": 36.5581575, "phone": "+966 57 582 6695", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "Rare Birds Veterinary Clinic", "location": "Al Muruj, Tabuk", "lat": 28.4341202, "lon": 36.5641226, "phone": "", "email": "", "website": "", "org_type": "veterinary_clinic"},
+
+{"name": "Aisha Veterinary Clinic", "location": "Al Khasha, Abha", "lat": 18.2129695, "lon": 42.5122672, "phone": "+966 53 280 9331", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "My Lovely Pet Clinic", "location": "Al Mahalah, Abha", "lat": 18.2395985, "lon": 42.5816188, "phone": "+966 50 702 3300", "email": "", "website": "", "org_type": "veterinary_clinic"},
+
+{"name": "Al-Enaya Veterinary Clinic", "location": "An Nuzhah, Taif", "lat": 21.2579016, "lon": 40.4164473, "phone": "+966 55 132 1230", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "Betura Veterinary Clinic", "location": "An Nuzhah, Taif", "lat": 21.2601472, "lon": 40.4102851, "phone": "+966 57 375 9619", "email": "", "website": "", "org_type": "veterinary_clinic"},
+
+{"name": "Shifaa & Rifq Pet Clinic", "location": "Al Taghira, Buraidah", "lat": 26.3579522, "lon": 44.0081744, "phone": "+966 53 885 2025", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "Mashat Waqt Veterinary Clinic", "location": "Al Bishr, Buraidah", "lat": 26.3895659, "lon": 43.9270781, "phone": "+966 53 304 2097", "email": "", "website": "", "org_type": "veterinary_clinic"},
+
+{"name": "Al-Hana wa Al-Rahma Veterinary Clinic", "location": "Al Khuzama, Hail", "lat": 27.5873263, "lon": 41.709236, "phone": "+966 57 368 0881", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "Rakan Veterinary Clinic", "location": "Al Rasf, Hail", "lat": 27.443548, "lon": 41.6274467, "phone": "+966 55 777 3847", "email": "", "website": "", "org_type": "veterinary_clinic"},
+
+{"name": "Al-Shifaa Veterinary Pharmacy", "location": "Aba Lasaud, Najran", "lat": 17.4961216, "lon": 44.1465976, "phone": "", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "Dar Al-Amal Veterinary Clinic", "location": "Aba as Su'ud, Najran", "lat": 17.4543276, "lon": 44.1011311, "phone": "+966 50 080 2564", "email": "", "website": "", "org_type": "veterinary_clinic"},
+
+{"name": "Majed Veterinary Clinic", "location": "King Abdulaziz St, Jazan", "lat": 16.8912566, "lon": 42.5583039, "phone": "+966 55 642 2115", "email": "", "website": "", "org_type": "veterinary_clinic"},
+{"name": "Rafah Veterinary Clinic for Domestic Animals", "location": "King Fahd Rd, Jazan", "lat": 16.9171771, "lon": 42.5626028, "phone": "+966 59 800 8981", "email": "", "website": "", "org_type": "veterinary_clinic"},
+
 ]
 
 
@@ -93,6 +149,7 @@ def get_nearby_rescues(
                 "phone": rescue.get("phone", ""),
                 "email": rescue.get("email", ""),
                 "website": rescue.get("website", ""),
+                "org_type": rescue.get("org_type", "wildlife_trust"),
                 "lat": rescue["lat"],
                 "lon": rescue["lon"],
                 "directions_url": build_google_directions_url(

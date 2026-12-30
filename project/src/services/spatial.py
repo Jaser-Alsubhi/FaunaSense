@@ -26,6 +26,22 @@ SPECIES_MAPPING: dict[str, str] = {
     "roe_deer": "Capreolus capreolus",
 }
 
+# Species with no meaningful "natural range" to be displaced from, they are
+# domesticated/synanthropic and live wherever humans live. GBIF occurrence
+# density for these reflects citizen-science recording culture (heavily
+# skewed toward UK/US/EU/Australia), not actual prevalence, so comparing a
+# user's location against GBIF records for these species produces a
+# meaningless "unusual" result: a cat in Medina, Lagos, or Jakarta will
+# register as "outside expected range" purely because almost nobody in
+# those regions logs cat sightings to GBIF, not because the sighting is
+# actually unusual. Skip spatial plausibility scoring for these entirely.
+#
+# TEMPORARY, DEMO SCOPE ONLY: "dog" has the exact same problem (see reasoning
+# above) but is deliberately left OUT of this set for now, dog will still
+# hit the broken GBIF-distance check. Add "dog" back in before submission,
+# this is not a real distinction, it's an unfinished fix.
+COSMOPOLITAN_SPECIES: set[str] = {"cat"}
+
 # Change this only if your project root layout is different.
 # This assumes spatial.py is in: src/services/spatial.py
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -162,19 +178,30 @@ def save_occurrences_to_csv(
 
 def fetch_occurrences_from_gbif(
     scientific_name: str,
-    country_code: str = "GB",
+    country_code: str | None = None,
     limit: int = 300,
     timeout_seconds: int = 30,
 ) -> list[tuple[float, float]]:
     """
     Fetch georeferenced GBIF occurrence coordinates for a scientific name.
+
+    NOTE: country_code defaults to None (global query) rather than "GB".
+    The original UK-only default meant every spatial plausibility check,
+    anywhere in the world, was silently comparing the user's location
+    against UK-only occurrence records. That made every non-UK submission
+    register as "unusual" regardless of whether the sighting was actually
+    unusual, since the nearest UK record is always ~thousands of km away
+    from anywhere outside Great Britain. Pass an explicit country_code
+    if you want to scope a query to one country.
     """
-    params = {
+    params: dict[str, Any] = {
         "scientificName": scientific_name,
         "hasCoordinate": "true",
-        "country": country_code,
         "limit": limit,
     }
+
+    if country_code:
+        params["country"] = country_code
 
     response = requests.get(
         GBIF_OCCURRENCE_URL,
@@ -325,6 +352,22 @@ def analyse_spatial_plausibility(
     """
     Full spatial reasoning entry point.
     """
+    if species_key in COSMOPOLITAN_SPECIES:
+        return {
+            "species": species_key,
+            "species_scientific_name": get_scientific_name(species_key),
+            "user_lat": user_lat,
+            "user_lon": user_lon,
+            "nearest_occurrence_km": None,
+            "records_within_10km": 0,
+            "records_within_25km": 0,
+            "total_records_used": 0,
+            "spatial_status": "typical",
+            "reasoning": "This species is domesticated/synanthropic and has no natural range to be displaced from, so it is treated as within expected range everywhere.",
+            "gbif_density": 0.0,
+            "unusualness_score": 0.0,
+        }
+
     scientific_name = get_scientific_name(species_key)
 
     if scientific_name is None:

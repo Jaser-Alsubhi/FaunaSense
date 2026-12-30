@@ -89,10 +89,17 @@ function renderRescueCards(rescues) {
       </div>
 
       <div class="rescue-actions">
-        <a class="rescue-action ghost" href="${createSafeLink(rescue.website)}" target="_blank" rel="noopener">
-          ${iconSvg("globe")}
-          Website
-        </a>
+        ${
+          rescue.website
+            ? `<a class="rescue-action ghost" href="${createSafeLink(rescue.website)}" target="_blank" rel="noopener">
+                 ${iconSvg("globe")}
+                 Website
+               </a>`
+            : `<button class="rescue-action ghost" disabled>
+                 ${iconSvg("globe")}
+                 No website
+               </button>`
+        }
 
         <a class="rescue-action primary" href="${createSafeLink(rescue.directions_url)}" target="_blank" rel="noopener">
           ${iconSvg("arrow")}

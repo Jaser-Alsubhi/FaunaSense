@@ -300,6 +300,8 @@ function formatSpatialStatus(status) {
       return "Outside expected range";
     case "uncertain":
       return "Location uncertain";
+    case "not_applicable":
+      return "Not applicable";
     default:
       return titleCase(status);
   }
@@ -316,8 +318,6 @@ function getSpeciesDescription(speciesName) {
     .replace(/\s+/g, " ")
     .trim();
 
-  console.log("Species from backend:", speciesName);
-console.log("Normalised key:", key);
   return speciesInfoMap[key] || "Species-specific habitat and behaviour information is not yet available for this prediction.";
 }
 
@@ -412,7 +412,11 @@ function renderRescues(rescues) {
               : `<button class="rescue-action secondary" disabled>Contact</button>`
         }
 
-        <a class="rescue-action ghost" href="${createSafeLink(rescue.website)}" target="_blank" rel="noopener">🌐 Website</a>
+        ${
+          rescue.website
+            ? `<a class="rescue-action ghost" href="${createSafeLink(rescue.website)}" target="_blank" rel="noopener">🌐 Website</a>`
+            : `<button class="rescue-action ghost" disabled>🌐 No website</button>`
+        }
 
         <a class="rescue-action primary" href="${createSafeLink(rescue.directions_url)}" target="_blank" rel="noopener">➤ Directions</a>
       </div>
@@ -536,12 +540,12 @@ form.addEventListener("submit", async (event) => {
 
   try {
     const formData = new FormData(form);
-formData.append("user_id", localStorage.getItem("current_user_id"));
+    formData.append("user_id", localStorage.getItem("current_user_id"));
 
-const response = await fetch(API_URL, {
-  method: "POST",
-  body: formData,
-});
+    const response = await fetch(API_URL, {
+      method: "POST",
+      body: formData,
+    });
 
     if (!response.ok) {
       console.error("Backend error:", await response.text());

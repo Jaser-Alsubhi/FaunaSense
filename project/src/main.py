@@ -36,7 +36,7 @@ if sentry_dsn:
         send_default_pii=False,
     )
 
-app = FastAPI(title="Wildlife Decision Support API")
+app = FastAPI(title="FaunaSense API")
 
 app.add_middleware(
     CORSMiddleware,

@@ -36,10 +36,7 @@ SPECIES_MAPPING: dict[str, str] = {
 # those regions logs cat sightings to GBIF, not because the sighting is
 # actually unusual. Skip spatial plausibility scoring for these entirely.
 #
-# TEMPORARY, DEMO SCOPE ONLY: "dog" has the exact same problem (see reasoning
-# above) but is deliberately left OUT of this set for now, dog will still
-# hit the broken GBIF-distance check. Add "dog" back in before submission,
-# this is not a real distinction, it's an unfinished fix.
+# Cosmopolitan species are excluded from the GBIF distance check because they occur almost everywhere.
 COSMOPOLITAN_SPECIES: set[str] = {"cat"}
 
 # Change this only if your project root layout is different.

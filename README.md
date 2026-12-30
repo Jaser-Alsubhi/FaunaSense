@@ -5,9 +5,9 @@ AI-powered wildlife encounter analysis and decision-support system combining com
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
 ![Docker](https://img.shields.io/badge/Docker-Containerised-blue)
-![Pytest](https://img.shields.io/badge/Tests-Passing-brightgreen)
-![CI/CD](https://img.shields.io/badge/CI/CD-GitHub_Actions-black)
-![License](https://img.shields.io/badge/License-Academic-lightgrey)
+![Tests](https://github.com/Jaser-Alsubhi/FaunaSense/actions/workflows/tests.yml/badge.svg)
+![CI](https://github.com/Jaser-Alsubhi/FaunaSense/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/License-MIT-green)
 
 ---
 
@@ -72,7 +72,7 @@ FaunaSense gives an initial indication only. It is not a veterinary diagnosis.
 - CI/CD automation with GitHub Actions
 - API-first FastAPI backend with automatic OpenAPI documentation
 - MySQL relational database integration
-- User authentication and account management
+- User authentication (bcrypt-hashed passwords, TOTP MFA) and account management
 
 ---
 # Computer Vision Implementation
@@ -223,15 +223,32 @@ The backend exposes RESTful endpoints through FastAPI.
 POST /reports/upload
 ```
 
+Form fields: `file`, `latitude`, `longitude`, optional `notes` and `user_id`.
+
 ### Example Response
 
 ```json
 {
-  "species": "Red Fox",
-  "confidence": 0.94,
-  "anomaly_score": 0.27,
-  "spatial_status": "Typical",
-  "decision": "Low Risk"
+  "encounter_id": 12,
+  "predictions": [
+    {
+      "species_name": "Red Fox",
+      "species_key": "red_fox",
+      "confidence": 0.93,
+      "confidence_label": "high"
+    }
+  ],
+  "visual_anomaly_flag": false,
+  "visual_anomaly_score": 0.21,
+  "visual_anomaly_label": "normal",
+  "spatial_status": "typical",
+  "spatial_reasoning": "Recorded sightings of this species are common near this location.",
+  "gbif_density": 0.8,
+  "unusualness_score": 0.1,
+  "decision_label": "normal",
+  "decision_reason": "Typical species for this area with no visual anomaly.",
+  "show_rescues": false,
+  "rescues": []
 }
 ```
 
@@ -300,7 +317,6 @@ FaunaSense/
 │   └── src/
 │       ├── api/            # FastAPI routes
 │       ├── services/       # Spatial reasoning and anomaly services
-│       ├── cv/             # Computer vision pipeline
 │       ├── database.py
 │       ├── models.py
 │       └── main.py
@@ -610,8 +626,8 @@ Sentry integration used for runtime exception tracking and debugging.
 
 Implemented protections include:
 
-- hashed passwords
-- JWT-based authentication
+- bcrypt-hashed passwords with a password-strength policy
+- TOTP multi-factor authentication (authenticator app)
 - container isolation
 - dependency vulnerability auditing
 - API validation
